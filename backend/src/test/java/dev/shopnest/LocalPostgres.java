@@ -13,13 +13,17 @@ public final class LocalPostgres {
 
   public static void main(String[] args) throws Exception {
     Path data = Path.of(args[0]).toAbsolutePath();
-    EmbeddedPostgres.builder()
+    EmbeddedPostgres postgres = EmbeddedPostgres.builder()
         .setPort(Integer.parseInt(args[1]))
         .setDataDirectory(data)
         .setCleanDataDirectory(false)
         .setPGStartupWait(Duration.ofSeconds(60))
         .start();
     System.out.println("LOCAL POSTGRES READY");
-    Thread.currentThread().join();
+    // The parent process closes our input to ask for a clean shutdown.
+    while (System.in.read() != -1) {
+      // Ignore anything typed.
+    }
+    postgres.close();
   }
 }
