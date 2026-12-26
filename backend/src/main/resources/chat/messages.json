@@ -1,0 +1,172 @@
+{
+  "greeting": {
+    "en": "Hi {0}. I can check an order, explain a policy or start a refund.",
+    "hi": "नमस्ते {0}। मैं ऑर्डर देख सकता हूँ, पॉलिसी समझा सकता हूँ या रिफ़ंड शुरू कर सकता हूँ।",
+    "hinglish": "Hi {0}. Main order check kar sakta hoon, policy samjha sakta hoon ya refund shuru kar sakta hoon."
+  },
+  "menu": {
+    "en": "What would you like to do?",
+    "hi": "आप क्या करना चाहेंगे?",
+    "hinglish": "Aap kya karna chahenge?"
+  },
+  "unclear": {
+    "en": "I didn't quite get that. Pick one of these, or say it another way.",
+    "hi": "मैं ठीक से समझ नहीं पाया। इनमें से एक चुनें, या दूसरे शब्दों में लिखें।",
+    "hinglish": "Main theek se samjha nahi. Inme se ek chuniye, ya doosre shabdon mein likhiye."
+  },
+  "unsupported": {
+    "en": "I can't help with that here. I can check your orders, explain our policies or start a refund.",
+    "hi": "इसमें मैं यहाँ मदद नहीं कर सकता। मैं आपके ऑर्डर देख सकता हूँ, पॉलिसी समझा सकता हूँ या रिफ़ंड शुरू कर सकता हूँ।",
+    "hinglish": "Isme main yahan madad nahi kar sakta. Main aapke orders dekh sakta hoon, policy samjha sakta hoon ya refund shuru kar sakta hoon."
+  },
+  "too_long": {
+    "en": "That message is too long for me. Please send the main point in a few lines.",
+    "hi": "यह संदेश बहुत लंबा है। कृपया मुख्य बात कुछ पंक्तियों में लिखें।",
+    "hinglish": "Yeh message bahut lamba hai. Please main baat kuch lines mein likhiye."
+  },
+  "order_not_found": {
+    "en": "I can't find that order here. Choose from your orders.",
+    "hi": "मुझे यह ऑर्डर यहाँ नहीं मिला। अपने ऑर्डर में से चुनें।",
+    "hinglish": "Mujhe yeh order yahan nahi mila. Apne orders mein se chuniye."
+  },
+  "no_orders": {
+    "en": "You don't have any orders yet.",
+    "hi": "आपका अभी कोई ऑर्डर नहीं है।",
+    "hinglish": "Aapka abhi koi order nahi hai."
+  },
+  "pick_status": {
+    "en": "Which order do you want to check?",
+    "hi": "आप कौन सा ऑर्डर देखना चाहते हैं?",
+    "hinglish": "Aap kaun sa order check karna chahte hain?"
+  },
+  "pick_refund": {
+    "en": "Which order is this about? I haven't started a refund.",
+    "hi": "यह किस ऑर्डर के बारे में है? मैंने अभी कोई रिफ़ंड शुरू नहीं किया है।",
+    "hinglish": "Yeh kis order ke baare mein hai? Maine abhi koi refund shuru nahi kiya hai."
+  },
+  "status_PENDING_PAYMENT": {
+    "en": "{0} is saved but not paid for yet. You can finish paying from My orders.",
+    "hi": "{0} सेव है, लेकिन भुगतान बाकी है। आप My orders से भुगतान पूरा कर सकते हैं।",
+    "hinglish": "{0} save hai par payment baaki hai. My orders se payment poora kar sakte hain."
+  },
+  "status_PAID": {
+    "en": "{0} is paid and waiting to ship.",
+    "hi": "{0} का भुगतान हो गया है और यह भेजे जाने का इंतज़ार कर रहा है।",
+    "hinglish": "{0} ka payment ho gaya hai, abhi ship hona baaki hai."
+  },
+  "status_SHIPPED": {
+    "en": "{0} is on its way. It shipped on {1}.",
+    "hi": "{0} रास्ते में है। इसे {1} को भेजा गया था।",
+    "hinglish": "{0} raste mein hai. {1} ko ship hua tha."
+  },
+  "status_DELIVERED": {
+    "en": "{0} was delivered on {1}.",
+    "hi": "{0} की डिलीवरी {1} को हो गई थी।",
+    "hinglish": "{0} {1} ko deliver ho gaya tha."
+  },
+  "status_CANCELLED": {
+    "en": "{0} was cancelled on {1}.",
+    "hi": "{0} को {1} को रद्द कर दिया गया था।",
+    "hinglish": "{0} {1} ko cancel ho gaya tha."
+  },
+  "refund_form": {
+    "en": "Which items in {0}, and what went wrong?",
+    "hi": "{0} में से कौन सी चीज़ें, और क्या समस्या हुई?",
+    "hinglish": "{0} mein se kaun si cheezein, aur kya problem hui?"
+  },
+  "refund_not_shipped": {
+    "en": "{0} hasn't shipped, so you can cancel it from My orders. After that I can refund it here.",
+    "hi": "{0} अभी भेजा नहीं गया है, इसलिए आप इसे My orders से रद्द कर सकते हैं। उसके बाद मैं यहाँ रिफ़ंड कर सकता हूँ।",
+    "hinglish": "{0} abhi ship nahi hua, isliye aap ise My orders se cancel kar sakte hain. Uske baad main yahan refund kar sakta hoon."
+  },
+  "refund_in_transit": {
+    "en": "{0} is still on its way. You can ask for a refund once it arrives.",
+    "hi": "{0} अभी रास्ते में है। मिलने के बाद आप रिफ़ंड माँग सकते हैं।",
+    "hinglish": "{0} abhi raste mein hai. Milne ke baad aap refund maang sakte hain."
+  },
+  "quote": {
+    "en": "Check the details, then confirm on the card. Typing yes won't start it.",
+    "hi": "विवरण देखें, फिर कार्ड पर पुष्टि करें। सिर्फ़ \"हाँ\" लिखने से रिफ़ंड शुरू नहीं होगा।",
+    "hinglish": "Details dekhiye, phir card par confirm kijiye. Sirf \"haan\" likhne se refund shuru nahi hoga."
+  },
+  "too_much": {
+    "en": "The most I can refund for these items is {0}.",
+    "hi": "इन चीज़ों पर ज़्यादा से ज़्यादा {0} का रिफ़ंड हो सकता है।",
+    "hinglish": "In cheezon par zyada se zyada {0} ka refund ho sakta hai."
+  },
+  "nothing_left": {
+    "en": "These items have already been refunded in full.",
+    "hi": "इन चीज़ों का पूरा रिफ़ंड पहले ही हो चुका है।",
+    "hinglish": "In cheezon ka poora refund pehle hi ho chuka hai."
+  },
+  "already_active": {
+    "en": "There's already a refund open on this order. Please don't send it again.",
+    "hi": "इस ऑर्डर पर पहले से एक रिफ़ंड चल रहा है। कृपया दोबारा न भेजें।",
+    "hinglish": "Is order par pehle se ek refund chal raha hai. Please dobara mat bhejiye."
+  },
+  "no_requests": {
+    "en": "You don't have any refund requests.",
+    "hi": "आपका कोई रिफ़ंड अनुरोध नहीं है।",
+    "hinglish": "Aapki koi refund request nahi hai."
+  },
+  "requests": {
+    "en": "Here are your latest refund requests.",
+    "hi": "ये आपके हाल के रिफ़ंड अनुरोध हैं।",
+    "hinglish": "Yeh aapki latest refund requests hain."
+  },
+  "verdict_NEEDS_INSPECTION": {
+    "en": "Our warehouse needs to check the item first. Ask for a check and I can refund it once they confirm.",
+    "hi": "पहले हमारे वेयरहाउस को इसकी जाँच करनी होगी। जाँच का अनुरोध करें, पुष्टि होते ही मैं रिफ़ंड कर सकता हूँ।",
+    "hinglish": "Pehle hamare warehouse ko item check karna hoga. Check request kijiye, confirm hote hi main refund kar sakta hoon."
+  },
+  "verdict_INSPECTION_REJECTED": {
+    "en": "The warehouse check didn't support this claim, so I can't refund it. I can pass you to a person.",
+    "hi": "वेयरहाउस की जाँच में इस दावे की पुष्टि नहीं हुई, इसलिए मैं रिफ़ंड नहीं कर सकता। मैं आपको किसी व्यक्ति से जोड़ सकता हूँ।",
+    "hinglish": "Warehouse check mein yeh claim confirm nahi hua, isliye main refund nahi kar sakta. Main aapko kisi insaan se connect kar sakta hoon."
+  },
+  "verdict_WINDOW_CLOSED": {
+    "en": "The return window for this order has closed, so I can't refund it.",
+    "hi": "इस ऑर्डर की वापसी की अवधि ख़त्म हो चुकी है, इसलिए मैं रिफ़ंड नहीं कर सकता।",
+    "hinglish": "Is order ka return window khatam ho chuka hai, isliye main refund nahi kar sakta."
+  },
+  "verdict_LICENCE_ACTIVATED": {
+    "en": "This licence has been activated, so it can't be refunded.",
+    "hi": "यह लाइसेंस चालू हो चुका है, इसलिए इसका रिफ़ंड नहीं हो सकता।",
+    "hinglish": "Yeh licence activate ho chuka hai, isliye iska refund nahi ho sakta."
+  },
+  "verdict_NOT_DELIVERED": {
+    "en": "This order can't be refunded at this stage.",
+    "hi": "इस चरण पर इस ऑर्डर का रिफ़ंड नहीं हो सकता।",
+    "hinglish": "Is stage par is order ka refund nahi ho sakta."
+  },
+  "verdict_DISPUTED": {
+    "en": "There's a bank dispute open on this order, so refunds are on hold. I can pass you to a person.",
+    "hi": "इस ऑर्डर पर बैंक विवाद चल रहा है, इसलिए रिफ़ंड रुका है। मैं आपको किसी व्यक्ति से जोड़ सकता हूँ।",
+    "hinglish": "Is order par bank dispute chal raha hai, isliye refund ruka hua hai. Main aapko kisi insaan se connect kar sakta hoon."
+  },
+  "inspection_opened": {
+    "en": "I've asked the warehouse to check it. No refund has been issued yet.",
+    "hi": "मैंने वेयरहाउस से जाँच करने को कहा है। अभी कोई रिफ़ंड जारी नहीं हुआ है।",
+    "hinglish": "Maine warehouse ko check karne ko bola hai. Abhi koi refund issue nahi hua hai."
+  },
+  "policy_missing": {
+    "en": "I can't show a verified policy for that right now. I can pass you to a person.",
+    "hi": "इसके लिए मैं अभी सत्यापित पॉलिसी नहीं दिखा सकता। मैं आपको किसी व्यक्ति से जोड़ सकता हूँ।",
+    "hinglish": "Iske liye main abhi verified policy nahi dikha sakta. Main aapko kisi insaan se connect kar sakta hoon."
+  },
+  "handoff_DISTRESS": {
+    "en": "I'm sorry this has been so difficult. I've passed your case to our support team. No refund has been started.",
+    "hi": "मुझे खेद है कि आपको इतनी परेशानी हुई। मैंने आपका मामला हमारी सपोर्ट टीम को दे दिया है। कोई रिफ़ंड शुरू नहीं हुआ है।",
+    "hinglish": "Sorry, aapko itni pareshani hui. Maine aapka case hamari support team ko de diya hai. Koi refund shuru nahi hua hai."
+  },
+  "handoff_ABUSE": {
+    "en": "I can't do that. I haven't started a refund. Our support team can look at your case.",
+    "hi": "मैं यह नहीं कर सकता। मैंने कोई रिफ़ंड शुरू नहीं किया है। हमारी सपोर्ट टीम आपका मामला देख सकती है।",
+    "hinglish": "Main yeh nahi kar sakta. Maine koi refund shuru nahi kiya hai. Hamari support team aapka case dekh sakti hai."
+  },
+  "handoff_CUSTOMER_ASKED": {
+    "en": "I've passed your case to our support team.",
+    "hi": "मैंने आपका मामला हमारी सपोर्ट टीम को दे दिया है।",
+    "hinglish": "Maine aapka case hamari support team ko de diya hai."
+  }
+}
