@@ -181,7 +181,21 @@ def main() -> None:
     check("a cancelled order returns shipping too", quote["amountPaise"] == 66_000, quote)
     check("and is refunded", zoya.wait(zoya.confirm(quote)[1]["id"], "SUCCESS") == "SUCCESS")
 
-    print("\nStop switch and audit")
+    print("\nWarehouse check and bank dispute")
+    unit = dev.call("/api/orders/SN-10497")[1]["units"][0]["id"]
+    claim = {"orderId": "SN-10497", "unitIds": [unit], "reason": "DAMAGED"}
+    reply = dev.chat(type="QUOTE", **claim)
+    check("an unverified claim gets no quote", "inspection" in reply["types"] and "quote" not in reply["types"], reply["all"])
+    dev.chat(type="INSPECT", **claim)
+    case = next(i for i in admin.call("/api/staff/admin/inspections")[1] if i["orderId"] == "SN-10497")
+    admin.call(f"/api/staff/admin/inspections/{case['id']}", {"verified": True})
+    check("a verified one does", dev.quote("SN-10497", 0, "DAMAGED")["amountPaise"] == 250_000)
+    held = dev.call("/api/orders/SN-10499")[1]["refunds"][0]
+    admin.call("/api/staff/admin/orders/SN-10499/dispute", {})
+    after = dev.call(f"/api/refunds/{held['id']}")[1]
+    check("a dispute closes a waiting refund", held["state"] == "AWAIT_REVIEW" and after["closeReason"] == "DISPUTED", (held, after))
+
+    print("\nStop switch")
     ops = Browser().staff("ops.one")
     quote = zoya.quote("SN-10490", 0, "CHANGED_MIND")
     ops.call("/api/staff/ops/stop", {})
@@ -194,6 +208,21 @@ def main() -> None:
     second.call("/api/staff/ops/resume", {"code": code("ops.two")})
     state = second.call("/api/staff/ops/status")[1]
     check("two people can", state["paymentsOn"] is True, state)
+
+    print("\nPolicy release")
+    quote = zoya.quote("SN-10490", 0, "CHANGED_MIND")
+    draft = {"version": "v3.0", "direct": "4000", "cap": "10000", "returnDays": 30}
+    status, body = ops.call("/api/staff/ops/policies", draft)
+    check("a draft is saved", status == 200, body)
+    status, body = ops.call("/api/staff/ops/policies/v3.0/approve", {"code": code("ops.one")})
+    check("its author cannot approve it", status == 409 and body["code"] == "SECOND_PERSON", body)
+    status, body = second.call("/api/staff/ops/policies/v3.0/approve", {"code": code("ops.two")})
+    check("a second person can", status == 200, body)
+    status, body = zoya.confirm(quote)
+    check("quotes made under the old rules are stale", status == 409 and body["code"] == "REQUOTE", body)
+    state = second.call("/api/staff/ops/status")[1]
+
+    print("\nAudit")
     check("the audit chain is intact", state["auditBreak"] is None, state)
     log = json.dumps(second.call("/api/staff/ops/audit")[1])
     check("the audit log has no names, emails or chat text", not any(w in log.lower() for w in ("@example", "demo address", "toota", "aarav")))
