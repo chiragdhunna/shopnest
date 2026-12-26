@@ -1,0 +1,12 @@
+spring:
+  main.web-application-type: none
+  datasource:
+    username: shopnest_worker
+    password: ${SHOPNEST_WORKER_DB_PASSWORD}
+    hikari.maximum-pool-size: 3
+shopnest:
+  gateway-refund-key: ${SHOPNEST_GATEWAY_REFUND_KEY}
+  gateway-read-key: ${SHOPNEST_GATEWAY_READ_KEY}
+  worker-poll-ms: 1000
+  worker-lease-seconds: 20
+  worker-inquiry-base-seconds: 5

@@ -1,0 +1,12 @@
+spring.datasource:
+  username: shopnest_gateway
+  password: ${SHOPNEST_GATEWAY_DB_PASSWORD}
+  hikari.maximum-pool-size: 3
+server.port: 8090
+shopnest:
+  gateway-capture-key: ${SHOPNEST_GATEWAY_CAPTURE_KEY}
+  gateway-refund-key: ${SHOPNEST_GATEWAY_REFUND_KEY}
+  gateway-read-key: ${SHOPNEST_GATEWAY_READ_KEY}
+  gateway-simulation-key: ${SHOPNEST_GATEWAY_SIMULATION_KEY:}
+  webhook-secret: ${SHOPNEST_WEBHOOK_SECRET}
+  webhook-url: ${SHOPNEST_WEBHOOK_URL:http://127.0.0.1:8080/webhooks/gateway}

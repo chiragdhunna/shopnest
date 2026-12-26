@@ -1,0 +1,11 @@
+spring.datasource:
+  username: shopnest_api
+  password: ${SHOPNEST_API_DB_PASSWORD}
+server.port: 8080
+shopnest:
+  chatbot-url: ${SHOPNEST_CHATBOT_URL:http://127.0.0.1:8001}
+  chatbot-token: ${SHOPNEST_CHATBOT_TOKEN}
+  chatbot-timeout-ms: ${SHOPNEST_CHATBOT_TIMEOUT_MS:4500}
+  gateway-capture-key: ${SHOPNEST_GATEWAY_CAPTURE_KEY}
+  gateway-simulation-key: ${SHOPNEST_GATEWAY_SIMULATION_KEY:}
+  webhook-secret: ${SHOPNEST_WEBHOOK_SECRET}

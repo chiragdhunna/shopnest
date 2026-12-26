@@ -1,0 +1,14 @@
+spring:
+  main.web-application-type: none
+  datasource:
+    username: ${SHOPNEST_OWNER_DB_USER:postgres}
+    password: ${SHOPNEST_OWNER_DB_PASSWORD:postgres}
+  flyway:
+    enabled: true
+    placeholders:
+      api_password: ${SHOPNEST_API_DB_PASSWORD}
+      worker_password: ${SHOPNEST_WORKER_DB_PASSWORD}
+      gateway_password: ${SHOPNEST_GATEWAY_DB_PASSWORD}
+shopnest:
+  demo-password: ${SHOPNEST_DEMO_PASSWORD}
+  demo-totp-seed: ${SHOPNEST_DEMO_TOTP_SEED}

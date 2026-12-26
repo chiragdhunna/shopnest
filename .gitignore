@@ -1,0 +1,18 @@
+# java
+target/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+node_modules/
+dist/
+# local runtime data, logs and secrets
+.local/
+.env
+*.log
+# editors
+.idea/
+.vscode/
+.DS_Store
