@@ -1,0 +1,30 @@
+{
+  "version": "v2.8",
+  "direct": 5000, "cap": 10000, "twoVote": 10000, "windowSeconds": 86400, "returnDays": 30,
+  "sections": [
+    {"topic": "RETURNS", "ref": "Returns 2.1",
+      "en": ["Returning an item", "You can ask to return a physical item within 30 days of delivery. We refund it after our warehouse has checked it."],
+      "hi": ["सामान वापस करना", "डिलीवरी के 30 दिन के अंदर आप सामान वापस करने का अनुरोध कर सकते हैं। वेयरहाउस की जाँच के बाद हम रिफ़ंड करते हैं।"],
+      "hinglish": ["Item return karna", "Delivery ke 30 din ke andar aap item return karne ki request kar sakte hain. Warehouse check ke baad hum refund karte hain."]},
+    {"topic": "REFUNDS", "ref": "Refunds 1.2",
+      "en": ["How refunds are paid", "Refunds go only to the original payment method. You get back what you paid for the item after discounts, less anything already refunded. Some requests are reviewed by a person first."],
+      "hi": ["रिफ़ंड कैसे मिलता है", "रिफ़ंड सिर्फ़ उसी भुगतान माध्यम में जाता है जिससे भुगतान हुआ था। छूट के बाद जो राशि आपने दी थी, उसमें से पहले का रिफ़ंड घटाकर बाकी वापस मिलता है। कुछ अनुरोध पहले कोई व्यक्ति देखता है।"],
+      "hinglish": ["Refund kaise milta hai", "Refund sirf original payment method mein jata hai. Discount ke baad jo aapne pay kiya tha, usme se pehle ka refund ghata kar baaki wapas milta hai. Kuch requests pehle ek insaan review karta hai."]},
+    {"topic": "DIGITAL", "ref": "Digital goods 3.1",
+      "en": ["Licences and downloads", "A licence can be refunded within 30 days if it has not been activated. Once activated it cannot be refunded."],
+      "hi": ["लाइसेंस और डाउनलोड", "अगर लाइसेंस चालू नहीं किया गया है तो 30 दिन के अंदर रिफ़ंड हो सकता है। चालू करने के बाद रिफ़ंड नहीं होता।"],
+      "hinglish": ["Licence aur downloads", "Licence activate nahi kiya hai to 30 din ke andar refund ho sakta hai. Activate karne ke baad refund nahi hota."]},
+    {"topic": "DAMAGED", "ref": "Damaged items 4.2",
+      "en": ["If something arrives damaged", "Tell us within 30 days of delivery. We refund the damaged item once our warehouse confirms the damage. Other items in the order are not affected."],
+      "hi": ["अगर सामान टूटा हुआ मिले", "डिलीवरी के 30 दिन के अंदर हमें बताएँ। वेयरहाउस नुकसान की पुष्टि कर दे, तो हम उस चीज़ का रिफ़ंड करते हैं। ऑर्डर की बाकी चीज़ों पर असर नहीं पड़ता।"],
+      "hinglish": ["Agar item toota hua aaye", "Delivery ke 30 din ke andar humein batayein. Warehouse damage confirm kar de, to hum us item ka refund karte hain. Order ki baaki cheezon par asar nahi padta."]},
+    {"topic": "SHIPPING", "ref": "Shipping 1.4",
+      "en": ["Delivery and shipping charges", "Shipping is free on orders of ₹999 or more, otherwise ₹60. The charge is refunded only when the whole order is cancelled before it ships."],
+      "hi": ["डिलीवरी और शिपिंग शुल्क", "₹999 या उससे ज़्यादा के ऑर्डर पर शिपिंग मुफ़्त है, नहीं तो ₹60 लगते हैं। यह शुल्क तभी वापस होता है जब पूरा ऑर्डर भेजे जाने से पहले रद्द हो।"],
+      "hinglish": ["Delivery aur shipping charge", "₹999 ya usse zyada ke order par shipping free hai, warna ₹60 lagte hain. Yeh charge tabhi wapas hota hai jab poora order ship hone se pehle cancel ho."]},
+    {"topic": "ESCALATION", "ref": "Support 5.1",
+      "en": ["Talking to a person", "You can ask for a person at any time. Refund reviewers work Monday to Saturday, 9 am to 9 pm IST."],
+      "hi": ["किसी व्यक्ति से बात करना", "आप कभी भी किसी व्यक्ति से बात करने को कह सकते हैं। रिफ़ंड की समीक्षा सोमवार से शनिवार, सुबह 9 से रात 9 बजे (IST) तक होती है।"],
+      "hinglish": ["Kisi insaan se baat karna", "Aap kabhi bhi kisi insaan se baat karne ko keh sakte hain. Refund review Monday se Saturday, subah 9 se raat 9 baje (IST) tak hota hai."]}
+  ]
+}
