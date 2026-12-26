@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { api, messageOf } from './api'
 import { describeRefund, rupees } from './format'
-import type { Refund } from './types'
+import type { Language, Refund } from './types'
 
 const settled = (r: Refund) => ['SUCCESS', 'FAILED_FINAL', 'CANCELLED'].includes(r.state)
 
+const withdrawText: Record<Language, string> = { en: 'Withdraw request', hi: 'अनुरोध वापस लें', hinglish: 'Request wapas lein' }
+
 /** Shows one refund and keeps asking the server until its outcome is final. */
-export function RefundCard({ initial, onChange }: { initial: Refund; onChange?: () => void }) {
+export function RefundCard({ initial, language = 'en', onChange }: { initial: Refund; language?: Language; onChange?: () => void }) {
   const [refund, setRefund] = useState(initial)
   const [error, setError] = useState('')
   const done = settled(refund)
@@ -26,7 +28,7 @@ export function RefundCard({ initial, onChange }: { initial: Refund; onChange?: 
     return () => clearInterval(timer)
   }, [done, refund.id, refund.state, onChange])
 
-  const { label, tone, detail } = describeRefund(refund)
+  const { label, tone, detail } = describeRefund(refund, language)
 
   async function withdraw() {
     setError('')
@@ -46,8 +48,8 @@ export function RefundCard({ initial, onChange }: { initial: Refund; onChange?: 
       </header>
       <p>{detail}</p>
       <footer>
-        <span className="ref">{refund.id} for {refund.orderId}</span>
-        {refund.withdrawable && <button className="link" onClick={withdraw}>Withdraw request</button>}
+        <span className="ref">{refund.id}, {refund.orderId}</span>
+        {refund.withdrawable && <button className="link" onClick={withdraw}>{withdrawText[language]}</button>}
       </footer>
       {error && <p className="error" role="alert">{error}</p>}
     </section>

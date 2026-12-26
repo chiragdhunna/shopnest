@@ -105,12 +105,13 @@ textarea { resize: vertical; }
 .totals dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .totals .total { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 600; font-size: 1.1rem; }
 
-.orders a { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto 100px; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.orders a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 100px; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .orders a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .orders a > span:nth-child(2) { display: grid; }
 .orders .money { text-align: right; }
-.thumbs { display: flex; gap: 6px; }
-.thumbs .art { width: 44px; }
+.thumbs { display: flex; }
+.thumbs .art { width: 48px; border: 2px solid var(--paper); }
+.thumbs .art + .art { margin-left: -26px; }
 .status { font-size: 0.88rem; font-weight: 600; padding: 2px 11px; border-radius: 99px; background: #e8e7f3; white-space: nowrap; }
 .s-DELIVERED { background: var(--good-bg); color: var(--good); }
 .s-CANCELLED { background: var(--stop-bg); color: var(--stop); }
@@ -185,7 +186,7 @@ tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 760px) {
   .split { grid-template-columns: minmax(0, 1fr); }
-  .orders a { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 6px 14px; }
+  .orders a { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 6px 14px; }
   .thumbs .art:nth-child(n + 2) { display: none; }
   .orders .status { grid-column: 2; justify-self: start; }
   .orders .money { grid-row: 1; grid-column: 3; }

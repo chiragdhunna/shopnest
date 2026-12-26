@@ -11,9 +11,9 @@ export const openChat = (action: ChatAction) => window.dispatchEvent(new CustomE
 type Entry = { from: 'me' | 'shop'; id: number; content: ReactNode }
 
 const words: Record<Language, Record<string, string>> = {
-  en: { track: 'Track an order', refund: 'Ask for a refund', requests: 'My refund requests', policy: 'Return policy', human: 'Talk to a person', damaged: 'It arrived damaged', changed: 'I changed my mind', next: 'See refund amount', amount: 'Amount (leave empty for the full amount)', confirm: 'Confirm refund', review: 'A person will review this before any money is sent.', check: 'Ask the warehouse to check it', case: 'Case number', type: 'Type a message', send: 'Send', until: 'Valid until' },
-  hi: { track: 'ऑर्डर ट्रैक करें', refund: 'रिफ़ंड माँगें', requests: 'मेरे रिफ़ंड अनुरोध', policy: 'वापसी की पॉलिसी', human: 'किसी व्यक्ति से बात करें', damaged: 'सामान टूटा हुआ आया', changed: 'मुझे अब नहीं चाहिए', next: 'रिफ़ंड की राशि देखें', amount: 'राशि (पूरी राशि के लिए खाली छोड़ें)', confirm: 'रिफ़ंड की पुष्टि करें', review: 'पैसे भेजने से पहले कोई व्यक्ति इसकी समीक्षा करेगा।', check: 'वेयरहाउस से जाँच करवाएँ', case: 'केस नंबर', type: 'संदेश लिखें', send: 'भेजें', until: 'मान्य' },
-  hinglish: { track: 'Order track karein', refund: 'Refund maangein', requests: 'Meri refund requests', policy: 'Return policy', human: 'Insaan se baat karein', damaged: 'Item toota hua aaya', changed: 'Ab nahi chahiye', next: 'Refund amount dekhein', amount: 'Amount (poore ke liye khaali chhodein)', confirm: 'Refund confirm karein', review: 'Paise bhejne se pehle ek insaan review karega.', check: 'Warehouse se check karwayein', case: 'Case number', type: 'Message likhein', send: 'Bhejein', until: 'Valid until' },
+  en: { track: 'Track an order', refund: 'Ask for a refund', requests: 'My refund requests', policy: 'Return policy', human: 'Talk to a person', damaged: 'It arrived damaged', changed: 'I changed my mind', next: 'See refund amount', amount: 'Amount (leave empty for the full amount)', confirm: 'Confirm refund', review: 'A person will review this before any money is sent.', check: 'Ask the warehouse to check it', case: 'Case number', type: 'Type a message', send: 'Send', until: 'Valid until', total: 'Refund to original payment' },
+  hi: { track: 'ऑर्डर ट्रैक करें', refund: 'रिफ़ंड माँगें', requests: 'मेरे रिफ़ंड अनुरोध', policy: 'वापसी की पॉलिसी', human: 'किसी व्यक्ति से बात करें', damaged: 'सामान टूटा हुआ आया', changed: 'मुझे अब नहीं चाहिए', next: 'रिफ़ंड की राशि देखें', amount: 'राशि (पूरी राशि के लिए खाली छोड़ें)', confirm: 'रिफ़ंड की पुष्टि करें', review: 'पैसे भेजने से पहले कोई व्यक्ति इसकी समीक्षा करेगा।', check: 'वेयरहाउस से जाँच करवाएँ', case: 'केस नंबर', type: 'संदेश लिखें', send: 'भेजें', until: 'इस समय तक मान्य:', total: 'मूल भुगतान माध्यम में रिफ़ंड' },
+  hinglish: { track: 'Order track karein', refund: 'Refund maangein', requests: 'Meri refund requests', policy: 'Return policy', human: 'Insaan se baat karein', damaged: 'Item toota hua aaya', changed: 'Ab nahi chahiye', next: 'Refund amount dekhein', amount: 'Amount (poore ke liye khaali chhodein)', confirm: 'Refund confirm karein', review: 'Paise bhejne se pehle ek insaan review karega.', check: 'Warehouse se check karwayein', case: 'Case number', type: 'Message likhein', send: 'Bhejein', until: 'Valid until', total: 'Original payment mein refund' },
 }
 
 let nextId = 0
@@ -42,7 +42,7 @@ export function Chat() {
       const reply = await api<Reply>('/chat', { conversationId: conversation.current, ...turn })
       conversation.current = reply.conversationId
       setLanguage(reply.language)
-      for (const block of reply.blocks) add('shop', <BlockView block={block} t={words[reply.language]} send={send} />)
+      for (const block of reply.blocks) add('shop', <BlockView block={block} language={reply.language} send={send} />)
     } catch (e) {
       add('shop', <p className="error" role="alert">{messageOf(e)}</p>)
     } finally {
@@ -98,7 +98,8 @@ export function Chat() {
 type Send = (turn: { text?: string; action?: ChatAction }, shown?: string) => Promise<void>
 type Words = Record<string, string>
 
-function BlockView({ block, t, send }: { block: Block; t: Words; send: Send }) {
+function BlockView({ block, language, send }: { block: Block; language: Language; send: Send }) {
+  const t = words[language]
   const go = (action: ChatAction, shown?: string) => () => void send({ action }, shown)
   switch (block.type) {
     case 'text':
@@ -132,13 +133,13 @@ function BlockView({ block, t, send }: { block: Block; t: Words; send: Send }) {
     case 'refundForm':
       return <RefundForm block={block} t={t} send={send} />
     case 'quote':
-      return <QuoteCard quote={block.quote} t={t} />
+      return <QuoteCard quote={block.quote} language={language} />
     case 'inspection':
       return <div className="choices"><button onClick={go({ type: 'INSPECT', orderId: block.orderId, unitIds: block.unitIds, reason: block.reason }, t.check)}>{t.check}</button></div>
     case 'policy':
       return <blockquote className="policy"><strong>{block.title}</strong><p>{block.excerpt}</p><cite>{block.ref}, policy {block.version}</cite></blockquote>
     case 'refund':
-      return <RefundCard initial={block.refund} />
+      return <RefundCard initial={block.refund} language={language} />
     case 'case':
       return <p className="ref">{t.case}: {block.id}</p>
     case 'human':
@@ -181,7 +182,8 @@ function RefundForm({ block, t, send }: { block: Extract<Block, { type: 'refundF
  * The trusted confirmation. The one-use nonce lives only here and goes straight to the refund
  * endpoint, so nothing typed into the chat can ever stand in for this click.
  */
-function QuoteCard({ quote, t }: { quote: Quote; t: Words }) {
+function QuoteCard({ quote, language }: { quote: Quote; language: Language }) {
+  const t = words[language]
   const [refund, setRefund] = useState<Refund | null>(null)
   const [error, setError] = useState('')
   const [state, setState] = useState<'open' | 'busy' | 'closed'>('open')
@@ -200,13 +202,13 @@ function QuoteCard({ quote, t }: { quote: Quote; t: Words }) {
     }
   }
 
-  if (refund) return <RefundCard initial={refund} onChange={() => window.dispatchEvent(new Event('shopnest:refund'))} />
+  if (refund) return <RefundCard initial={refund} language={language} onChange={() => window.dispatchEvent(new Event('shopnest:refund'))} />
   return (
     <section className="quote" aria-label="Refund confirmation">
       <span className="muted small">{quote.orderId}</span>
       <dl className="totals">
         {quote.lines.map((l) => <div key={l.unitId ?? 'freight'}><dt>{l.title}</dt><dd>{rupees(l.amountPaise)}</dd></div>)}
-        <div className="total"><dt>Refund to original payment</dt><dd>{rupees(quote.amountPaise)}</dd></div>
+        <div className="total"><dt>{t.total}</dt><dd>{rupees(quote.amountPaise)}</dd></div>
       </dl>
       {quote.needsReview && <p className="small">{t.review}</p>}
       {error && <p className="error" role="alert">{error}</p>}
